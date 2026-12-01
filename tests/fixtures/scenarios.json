@@ -1528,6 +1528,31 @@
                 "dog"
               ]
             }
+          },
+          {
+            "id": "near-ties",
+            "title": "Some selected strategies have tied or near-tied alternatives",
+            "detail": "The next-best utility is within 0.001 seconds for 3 agents. Diversity describes the deterministic tie-broken selection; other equally good plans can change that score.",
+            "evidence": [
+              {
+                "team": "front",
+                "next_best_gap": 0.0,
+                "selected": "H-H-S@21,42",
+                "alternative": "H-S-H@21,36"
+              },
+              {
+                "team": "mid",
+                "next_best_gap": 0.0,
+                "selected": "H-H-S@20,40",
+                "alternative": "H-S-H@20,37"
+              },
+              {
+                "team": "dog",
+                "next_best_gap": 0.0,
+                "selected": "H-H-S@20,41",
+                "alternative": "H-H-S@21,41"
+              }
+            ]
           }
         ],
         "scope": "Fixed-rival, free-air optimum. Traffic, passing, strategic responses, safety cars, wet weather, tyre inventory, double stacking and reliability are omitted. No equilibrium procedure is implemented.",
@@ -1896,7 +1921,7 @@
           "objective_delta": 0.0
         }
       ],
-      "runtime_seconds": 11.775,
+      "runtime_seconds": 10.613,
       "model": "gemini-3.5-flash-lite",
       "vertex_enabled": false,
       "method": "Exhaustive independent optimization against fixed conditions; no equilibrium claim.",
@@ -2685,6 +2710,31 @@
                 "dog"
               ]
             }
+          },
+          {
+            "id": "near-ties",
+            "title": "Some selected strategies have tied or near-tied alternatives",
+            "detail": "The next-best utility is within 0.001 seconds for 3 agents. Diversity describes the deterministic tie-broken selection; other equally good plans can change that score.",
+            "evidence": [
+              {
+                "team": "front",
+                "next_best_gap": 0.0,
+                "selected": "H-H-S@21,42",
+                "alternative": "H-S-H@21,36"
+              },
+              {
+                "team": "mid",
+                "next_best_gap": 0.0,
+                "selected": "H-H-S@20,40",
+                "alternative": "H-S-H@20,37"
+              },
+              {
+                "team": "dog",
+                "next_best_gap": 0.0,
+                "selected": "H-H-S@20,41",
+                "alternative": "H-H-S@21,41"
+              }
+            ]
           }
         ],
         "scope": "Fixed-rival, free-air optimum. Traffic, passing, strategic responses, safety cars, wet weather, tyre inventory, double stacking and reliability are omitted. No equilibrium procedure is implemented."
@@ -4329,6 +4379,25 @@
                 "dog"
               ]
             }
+          },
+          {
+            "id": "near-ties",
+            "title": "Some selected strategies have tied or near-tied alternatives",
+            "detail": "The next-best utility is within 0.001 seconds for 2 agents. Diversity describes the deterministic tie-broken selection; other equally good plans can change that score.",
+            "evidence": [
+              {
+                "team": "front",
+                "next_best_gap": 0.0,
+                "selected": "H-M-S@25,38",
+                "alternative": "H-S-M@25,44"
+              },
+              {
+                "team": "mid",
+                "next_best_gap": 0.0,
+                "selected": "H-M-S@22,37",
+                "alternative": "H-S-M@22,42"
+              }
+            ]
           }
         ],
         "scope": "Fixed-rival, free-air optimum. Traffic, passing, strategic responses, safety cars, wet weather, tyre inventory, double stacking and reliability are omitted. No equilibrium procedure is implemented.",
@@ -4721,7 +4790,7 @@
           "objective_delta": 0
         }
       ],
-      "runtime_seconds": 5.647,
+      "runtime_seconds": 5.944,
       "model": "gemini-3.5-flash-lite",
       "vertex_enabled": false,
       "method": "Exhaustive independent optimization against fixed conditions; no equilibrium claim.",
@@ -5488,6 +5557,25 @@
                 "dog"
               ]
             }
+          },
+          {
+            "id": "near-ties",
+            "title": "Some selected strategies have tied or near-tied alternatives",
+            "detail": "The next-best utility is within 0.001 seconds for 2 agents. Diversity describes the deterministic tie-broken selection; other equally good plans can change that score.",
+            "evidence": [
+              {
+                "team": "front",
+                "next_best_gap": 0.0,
+                "selected": "H-M-S@24,39",
+                "alternative": "H-S-M@24,42"
+              },
+              {
+                "team": "mid",
+                "next_best_gap": 0.0,
+                "selected": "H-M-S@22,37",
+                "alternative": "H-S-M@22,42"
+              }
+            ]
           }
         ],
         "scope": "Fixed-rival, free-air optimum. Traffic, passing, strategic responses, safety cars, wet weather, tyre inventory, double stacking and reliability are omitted. No equilibrium procedure is implemented."
@@ -7083,6 +7171,31 @@
                 "dog"
               ]
             }
+          },
+          {
+            "id": "near-ties",
+            "title": "Some selected strategies have tied or near-tied alternatives",
+            "detail": "The next-best utility is within 0.001 seconds for 3 agents. Diversity describes the deterministic tie-broken selection; other equally good plans can change that score.",
+            "evidence": [
+              {
+                "team": "front",
+                "next_best_gap": 0.0,
+                "selected": "H-S@31",
+                "alternative": "S-H@26"
+              },
+              {
+                "team": "mid",
+                "next_best_gap": 0.0,
+                "selected": "H-S@29",
+                "alternative": "S-H@28"
+              },
+              {
+                "team": "dog",
+                "next_best_gap": 0.0,
+                "selected": "H-S@30",
+                "alternative": "S-H@27"
+              }
+            ]
           }
         ],
         "scope": "Fixed-rival, free-air optimum. Traffic, passing, strategic responses, safety cars, wet weather, tyre inventory, double stacking and reliability are omitted. No equilibrium procedure is implemented.",
@@ -7385,7 +7498,7 @@
           "objective_delta": 0.0
         }
       ],
-      "runtime_seconds": 4.998,
+      "runtime_seconds": 5.816,
       "model": "gemini-3.5-flash-lite",
       "vertex_enabled": false,
       "method": "Exhaustive independent optimization against fixed conditions; no equilibrium claim.",
@@ -8103,6 +8216,31 @@
                 "dog"
               ]
             }
+          },
+          {
+            "id": "near-ties",
+            "title": "Some selected strategies have tied or near-tied alternatives",
+            "detail": "The next-best utility is within 0.001 seconds for 3 agents. Diversity describes the deterministic tie-broken selection; other equally good plans can change that score.",
+            "evidence": [
+              {
+                "team": "front",
+                "next_best_gap": 0.0,
+                "selected": "H-S@31",
+                "alternative": "S-H@26"
+              },
+              {
+                "team": "mid",
+                "next_best_gap": 0.0,
+                "selected": "H-S@29",
+                "alternative": "S-H@28"
+              },
+              {
+                "team": "dog",
+                "next_best_gap": 0.0,
+                "selected": "H-S@30",
+                "alternative": "S-H@27"
+              }
+            ]
           }
         ],
         "scope": "Fixed-rival, free-air optimum. Traffic, passing, strategic responses, safety cars, wet weather, tyre inventory, double stacking and reliability are omitted. No equilibrium procedure is implemented."

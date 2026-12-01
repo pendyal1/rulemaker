@@ -11,10 +11,10 @@ test('full design cycle: interpretation, original approval, live chart, revision
  await expect(page.locator('#team-cards .team-card')).toHaveCount(3);
  await expect(page.locator('#findings')).toContainText('did not increase');
  await expect(page.locator('#revision-state')).toHaveText('YOUR APPROVAL NEEDED');await expect(page.locator('#comparison-panel')).toBeHidden();
- await page.locator('#lap-slider').fill('21');await expect(page.locator('#lap-value')).toHaveText('21');await expect(page.locator('#lap-inspector')).toContainText('PIT');
+ await page.locator('#lap-slider').press('Home');for(let i=0;i<20;i++)await page.locator('#lap-slider').press('ArrowRight');await expect(page.locator('#lap-value')).toHaveText('21');await expect(page.locator('#lap-inspector')).toContainText('PIT');
  await page.getByRole('button',{name:'Hypothetical baseline',exact:true}).click();await expect(page.locator('#findings')).toContainText('Hypothetical reference rule');
  await page.getByRole('button',{name:'Your rule',exact:true}).click();await approveRevision(page);
- await expect(page.locator('#comparison')).toContainText('Compound disagreement');await expect(page.locator('#comparison-verdict')).toContainText('six perturbed models');
+ await expect(page.locator('#active-rule')).toContainText('APPROVED REVISION');await expect(page.locator('#active-rule')).toContainText('stint ≥10');await expect(page.locator('#comparison')).toContainText('Compound disagreement');await expect(page.locator('#comparison-verdict')).toContainText('six perturbed models');
  await page.locator('#team-cards').scrollIntoViewIfNeeded();await page.screenshot({path:'docs/strategy-search.png',fullPage:false});
  await page.locator('#comparison-panel').scrollIntoViewIfNeeded();await page.screenshot({path:'docs/comparison.png',fullPage:false});
  const download=page.waitForEvent('download');await page.getByRole('button',{name:'Download evidence JSON'}).click();expect((await download).suggestedFilename()).toBe('rulemaker-evidence.json');

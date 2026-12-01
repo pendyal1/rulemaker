@@ -22,6 +22,12 @@ HTTP: health, interpretation tokens bound to immutable context, explicit origina
 
 Browser suite: five Playwright tests exercise the real HTTP server, full rule entry/interpretation/approval/search/revision/comparison, all-compound and one-stop scenarios, contradictory input, stale interpretation invalidation, linked lap inspection, baseline view, evidence download, script-like unsupported text, mobile overflow, labels and keyboard skip navigation. Screenshots and JSON reports are uploaded as the `rulemaker-browser-evidence` workflow artifact. Test results are authoritative only after the workflow completes.
 
+## Completed in isolated CI
+
+[Validation run 46560841029](https://github.com/pendyal1/rulemaker/actions/runs/46560841029) passed all 24 Python tests, all three scenarios/nine DP checks, SDK configuration construction with google-genai 2.34.0, five Chromium browser tests, and the full HTTP smoke cycle. Browser tests took 31.3 seconds. Four screenshots were generated and committed by the passing workflow. No Gemini network call was made; cloud credentials are intentionally absent from this validation workflow.
+
+Screenshots were visually reviewed for the editor/workbench, strategy cards and comparison. A subsequent review fix keeps the active rule summary aligned with the selected original/baseline/revision view.
+
 ## Initial expected nominal properties
 
 | Scenario | Independently checked property |

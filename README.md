@@ -14,7 +14,7 @@ Rulemaker is an interactive F1 sporting-rule laboratory. Propose a tyre or pit-s
 
 ![Searched strategies and linked race visualization](docs/strategy-search.png)
 
-The screenshots above are produced by the browser suite and committed only after that suite passes. They may be absent until the first successful CI run.
+Screenshots above come from a passing Chromium browser run of the real HTTP application in deterministic mode. They are not production/Vertex screenshots.
 
 The interface combines a rule editor, explicit interpretation approval, independently optimized team cards, an interactive lap inspector, linked stint and gap charts, computed incentive evidence, six sensitivity perturbations, a revision desk, and a three-way comparison. Downloadable JSON includes the experiment, calibration, source provenance and any approved revision.
 
@@ -48,7 +48,7 @@ flowchart TD
     Human --> Comparison["Baseline / original / revision"]
 ```
 
-The Python HTTP application serves plain HTML, CSS and JavaScript. Simulation and deterministic examples require no third-party Python packages. The optional cloud integration uses the official **Google Gen AI SDK**, `vertexai=True`, Application Default Credentials, the `global` endpoint, and configurable model `gemini-3.5-flash-lite`. No external AI API, database or paid data service is required.
+The Python HTTP application serves plain HTML, CSS and JavaScript. Simulation and deterministic examples require no third-party Python packages. The optional cloud integration uses the official **Google Gen AI SDK 2.34.0**, `vertexai=True`, Application Default Credentials, the `global` endpoint, and configurable model `gemini-3.5-flash-lite`. No external AI API, database or paid data service is required.
 
 | Agent | Circumstances and objective | Tool-backed behavior |
 |---|---|---|
@@ -68,6 +68,8 @@ If Vertex is unavailable, deterministic optimization continues and the actual mo
 ## Model and provenance
 
 The cached projection in [`data/bahrain-2024.json`](data/bahrain-2024.json) contains 170 lap times, nine stints and six pit records for drivers 1, 4 and 31. Endpoints were directly checked, and source URLs and retrieval date are recorded in the file. Driver 31 completed 56 laps; the hypothetical simulation runs all agents for 57 laps. The modeled teams are synthetic circumstances, not replicas of those drivers.
+
+To re-fetch the same projection, run `python3 scripts/refresh_data.py` in a network-enabled environment and then rerun validation. `data/SHA256SUMS` fingerprints the checked cache.
 
 Source: [OpenF1 historical API documentation](https://openf1.org/docs/). Historical data is freely accessible. OpenF1 is unofficial and independent of Formula 1. Timing data is attributed to OpenF1; the software license does not assert ownership or relicensing of upstream race data.
 
@@ -172,7 +174,7 @@ npm run test:browser
 python3 scripts/smoke.py http://localhost:8080
 ```
 
-Initial local result: **24 tests passed**. The three independently checked scenario runs also passed. HTTP handlers were tested in memory because local socket binding was denied. Actual HTTP and five browser tests run in CI; no passing browser result is claimed until that workflow completes. See [the validation record](docs/VALIDATION.md) for precise coverage and current limits.
+**24 unit tests, five browser tests, nine independent optimum checks, and the full HTTP design-cycle smoke test passed.** [Passing CI run](https://github.com/pendyal1/rulemaker/actions/runs/46560841029). Browser coverage includes both approval stages, the complete comparison, all three scenarios, invalid rules, evidence download and a 390 px mobile layout. These checks use deterministic agents; live Vertex and public Cloud Run verification remain pending. See [the validation record](docs/VALIDATION.md) for precise coverage and current limits.
 
 ## Deployment and cost controls
 
