@@ -27,7 +27,7 @@ async function api(path,data){
 }
 '''.replace('__ROWS__',json.dumps(rows,separators=(',',':'))).replace('__CONFIG__',json.dumps(config,separators=(',',':')))
 js=js[:start]+review+js[end:]
-js+='\n["degradation","pit-delta","medium-delta"].forEach(id=>document.getElementById(id).disabled=true);'
+js+='\n["degradation","pit-delta","medium-delta"].forEach(id=>(document.getElementById(id).disabled=true,document.getElementById(id).dataset.reviewLocked="true"));'
 html=(root/'static/index.html').read_text().replace('<link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>','<style>'+(root/'static/style.css').read_text()+'</style>').replace('<link rel="icon" href="/mark.svg" type="image/svg+xml">','')
 html=html.replace('<body>','<body><div style="padding:12px 20px;background:#252942;color:white;font:13px ui-monospace;text-align:center">PORTABLE REVIEW · 3 recorded simulator scenarios · No live cloud or Gemini calls</div>')
 html=html.replace('</body>','<script>'+js.replace('</script','<\\/script')+'</script></body>')
