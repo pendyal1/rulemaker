@@ -9,7 +9,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment: production
     steps:
       - uses: actions/checkout@v4
@@ -22,3 +22,21 @@ jobs:
           service_account: ${{ vars.GCP_DEPLOY_SERVICE_ACCOUNT }}
       - uses: google-github-actions/setup-gcloud@v2
       - run: bash scripts/deploy.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Browser-verify the deployed public service
+        run: |
+          url=$(gcloud run services describe rulemaker --project=ieor-4570-f26-ap4839 --region=us-central1 --format='value(status.url)')
+          RULEMAKER_BASE_URL="$url" npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: public-deployment-browser-evidence
+          path: |
+            docs/*.png
+            .local/browser-results.json
+            test-results/
+          include-hidden-files: true

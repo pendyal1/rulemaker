@@ -60,7 +60,15 @@ curl --fail "$url/health"
 python3 scripts/smoke.py "$url" --require-vertex
 ```
 
-Also run the browser suite against the actual deployment before declaring public UI verification complete. The initial browser suite launches its own local HTTP server in CI; this establishes application behavior but does not establish Cloud Run ingress, latency, IAM or Vertex availability.
+The manual deployment workflow also runs all five browser tests against the public service and uploads their evidence. To run those separately:
+
+```bash
+npm ci
+npx playwright install chromium
+RULEMAKER_BASE_URL="$url" npm run test:browser
+```
+
+When `RULEMAKER_BASE_URL` is set, no local web server is launched. The ordinary validation workflow tests a local server in its isolated runner; that establishes application behavior but does not establish Cloud Run ingress, latency, IAM or Vertex availability.
 
 ## Cost estimate
 
